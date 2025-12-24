@@ -105,47 +105,5 @@ $bookings = $conn->query("
     <?php endwhile; ?>
 </table>
 
-<!-- ================= BOOKINGS ================= -->
-<h2>Bookings</h2>
-<table>
-    <tr>
-        <th>ID</th>
-        <th>Passenger</th>
-        <th>Flight</th>
-        <th>Payment</th>
-        <th>Amount</th>
-        <th>Status</th>
-        <th>Actions</th>
-    </tr>
-
-    <?php while ($b = $bookings->fetch_assoc()): ?>
-    <tr>
-        <td><?= $b['id'] ?></td>
-        <td><?= htmlspecialchars($b['passenger']) ?></td>
-        <td><?= htmlspecialchars($b['flight']) ?></td>
-        <td><?= $b['payment_type'] ?></td>
-        <td><?= number_format($b['amount_paid'], 2) ?></td>
-        <td><?= $b['status'] ?></td>
-        <td>
-            <?php if ($b['status'] === 'pending'): ?>
-                <form method="post" action="admin_actions.php" style="display:inline;">
-                    <input type="hidden" name="action" value="approve_booking">
-                    <input type="hidden" name="booking_id" value="<?= $b['id'] ?>">
-                    <button class="approve">Approve</button>
-                </form>
-
-                <form method="post" action="admin_actions.php" style="display:inline;">
-                    <input type="hidden" name="action" value="reject_booking">
-                    <input type="hidden" name="booking_id" value="<?= $b['id'] ?>">
-                    <button class="reject">Reject</button>
-                </form>
-            <?php else: ?>
-                <span class="small">No actions</span>
-            <?php endif; ?>
-        </td>
-    </tr>
-    <?php endwhile; ?>
-</table>
-
 </body>
 </html>
