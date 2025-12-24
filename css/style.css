@@ -6,7 +6,6 @@
     box-sizing: border-box;
 }
 
-/* Dark theme (default) */
 :root {
     --bg-primary: #000000;
     --bg-secondary: #0a0a0a;
@@ -18,39 +17,6 @@
     --border-hover: #3f3f46;
     --accent: #ffffff;
     --accent-hover: #f4f4f5;
-    --header-bg: rgba(0, 0, 0, 0.8);
-}
-
-/* Light theme */
-[data-theme="light"] {
-    --bg-primary: #ffffff;
-    --bg-secondary: #fafafa;
-    --bg-tertiary: #f5f5f5;
-    --text-primary: #000000;
-    --text-secondary: #525252;
-    --text-tertiary: #737373;
-    --border-color: #e5e5e5;
-    --border-hover: #d4d4d4;
-    --accent: #000000;
-    --accent-hover: #171717;
-    --header-bg: rgba(255, 255, 255, 0.8);
-}
-
-/* System preference (defaults to dark) */
-@media (prefers-color-scheme: light) {
-    :root:not([data-theme]) {
-        --bg-primary: #ffffff;
-        --bg-secondary: #fafafa;
-        --bg-tertiary: #f5f5f5;
-        --text-primary: #000000;
-        --text-secondary: #525252;
-        --text-tertiary: #737373;
-        --border-color: #e5e5e5;
-        --border-hover: #d4d4d4;
-        --accent: #000000;
-        --accent-hover: #171717;
-        --header-bg: rgba(255, 255, 255, 0.8);
-    }
 }
 
 body {
@@ -77,7 +43,7 @@ header {
     top: 0;
     z-index: 1000;
     backdrop-filter: blur(10px);
-    background: var(--header-bg);
+    background: rgba(0, 0, 0, 0.8);
 }
 
 .header-content {
@@ -113,127 +79,6 @@ nav a {
 }
 
 nav a:hover {
-    color: var(--text-primary);
-}
-
-/* Theme Toggle */
-.theme-toggle {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 12px;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    background: var(--bg-primary);
-    cursor: pointer;
-    transition: all 0.2s ease;
-    font-size: 14px;
-    color: var(--text-secondary);
-}
-
-.theme-toggle:hover {
-    border-color: var(--border-hover);
-    background: var(--bg-secondary);
-    color: var(--text-primary);
-}
-
-.theme-toggle i {
-    font-size: 14px;
-    width: 14px;
-    text-align: center;
-    transition: color 0.2s ease;
-}
-
-/* Theme toggle button icon - changes based on current theme */
-[data-theme="dark"] .theme-toggle i,
-:root:not([data-theme]) .theme-toggle i {
-    color: var(--text-secondary);
-}
-
-[data-theme="light"] .theme-toggle i {
-    color: var(--text-tertiary);
-}
-
-.theme-toggle:hover i {
-    color: var(--text-primary);
-}
-
-.theme-toggle-menu {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    padding: 4px;
-    min-width: 140px;
-    display: none;
-    flex-direction: column;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    z-index: 1000;
-}
-
-.theme-toggle-menu.active {
-    display: flex;
-}
-
-.theme-option {
-    padding: 8px 12px;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background 0.2s ease;
-    color: var(--text-primary);
-    font-size: 14px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.theme-option:hover {
-    background: var(--bg-primary);
-}
-
-.theme-option.active {
-    background: var(--bg-primary);
-    color: var(--text-primary);
-}
-
-.theme-option i {
-    font-size: 14px;
-    width: 16px;
-    text-align: center;
-    transition: color 0.2s ease;
-}
-
-/* Theme icon colors - reverse based on current theme */
-/* In dark theme: sun (light) should be bright, moon (dark) should be dim */
-[data-theme="dark"] .theme-option[data-theme="light"] i,
-:root:not([data-theme]) .theme-option[data-theme="light"] i {
-    color: var(--text-primary);
-}
-
-[data-theme="dark"] .theme-option[data-theme="dark"] i,
-:root:not([data-theme]) .theme-option[data-theme="dark"] i {
-    color: var(--text-tertiary);
-}
-
-/* In light theme: sun (light) should be dim, moon (dark) should be bright */
-[data-theme="light"] .theme-option[data-theme="light"] i {
-    color: var(--text-tertiary);
-}
-
-[data-theme="light"] .theme-option[data-theme="dark"] i {
-    color: var(--text-primary);
-}
-
-/* System icon always uses secondary color */
-.theme-option[data-theme="system"] i {
-    color: var(--text-secondary);
-}
-
-/* Active theme option icon should be more prominent */
-.theme-option.active i {
     color: var(--text-primary);
 }
 

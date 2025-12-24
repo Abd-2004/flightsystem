@@ -25,8 +25,6 @@ $company = $stmt->get_result()->fetch_assoc();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Company Profile - Flight Booking</title>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="js/theme.js" defer></script>
 </head>
 <body>
     <header>
@@ -38,17 +36,6 @@ $company = $stmt->get_result()->fetch_assoc();
                     <li><a href="add_flight.php">Add Flight</a></li>
                     <li><a href="company_profile.php">Profile</a></li>
                     <li><a href="messages.php">Messages</a></li>
-                    <li>
-                        <div class="theme-toggle">
-                            <i class="fas fa-sun"></i>
-                            <span>Theme</span>
-                            <div class="theme-toggle-menu">
-                                <div class="theme-option" data-theme="system"><i class="fas fa-desktop"></i> System</div>
-                                <div class="theme-option" data-theme="dark"><i class="fas fa-moon"></i> Dark</div>
-                                <div class="theme-option" data-theme="light"><i class="fas fa-sun"></i> Light</div>
-                            </div>
-                        </div>
-                    </li>
                     <li><a href="#" id="logoutBtn">Logout</a></li>
                 </ul>
             </nav>

@@ -10,8 +10,6 @@ requireLogin();
     <title>Messages - Flight Booking</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="js/theme.js" defer></script>
     <style>
         .messages-container {
             display: grid;
@@ -86,17 +84,6 @@ requireLogin();
                         <li><a href="passenger_profile.php">Profile</a></li>
                     <?php endif; ?>
                     <li><a href="messages.php">Messages</a></li>
-                    <li>
-                        <div class="theme-toggle">
-                            <i class="fas fa-sun"></i>
-                            <span>Theme</span>
-                            <div class="theme-toggle-menu">
-                                <div class="theme-option" data-theme="system"><i class="fas fa-desktop"></i> System</div>
-                                <div class="theme-option" data-theme="dark"><i class="fas fa-moon"></i> Dark</div>
-                                <div class="theme-option" data-theme="light"><i class="fas fa-sun"></i> Light</div>
-                            </div>
-                        </div>
-                    </li>
                     <li><a href="#" id="logoutBtn">Logout</a></li>
                 </ul>
             </nav>
