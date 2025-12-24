@@ -53,7 +53,7 @@ requireUserType('passenger');
                 <h2>Available Flights</h2>
             </div>
             <div id="flightsList">
-                <p style="text-align: center; color: #666;">Enter search criteria to find flights</p>
+                <p style="text-align: center; color: #a1a1aa;">Enter search criteria to find flights</p>
             </div>
         </div>
     </div>
@@ -89,7 +89,7 @@ requireUserType('passenger');
         });
         
         function searchFlights(from, to) {
-            $('#flightsList').html('<p style="text-align: center; color: #666;">Searching...</p>');
+                $('#flightsList').html('<p style="text-align: center; color: #a1a1aa;">Searching...</p>');
             
             $.ajax({
                 url: 'services/flight.php',
@@ -104,18 +104,18 @@ requireUserType('passenger');
                     if (response.success) {
                         displayFlights(response.flights);
                     } else {
-                        $('#flightsList').html('<p style="text-align: center; color: #dc3545;">Failed to search flights</p>');
+                        $('#flightsList').html('<p style="text-align: center; color: #a1a1aa;">Failed to search flights</p>');
                     }
                 },
                 error: function() {
-                    $('#flightsList').html('<p style="text-align: center; color: #dc3545;">Error searching flights</p>');
+                        $('#flightsList').html('<p style="text-align: center; color: #a1a1aa;">Error searching flights</p>');
                 }
             });
         }
         
         function displayFlights(flights) {
             if (flights.length === 0) {
-                $('#flightsList').html('<p style="text-align: center; color: #666;">No flights found matching your search</p>');
+                $('#flightsList').html('<p style="text-align: center; color: #a1a1aa;">No flights found matching your search</p>');
                 return;
             }
             

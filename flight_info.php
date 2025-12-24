@@ -158,11 +158,11 @@ if ($flight_id <= 0) {
                         currentFlight = response.flight;
                         displayFlightDetails(response.flight);
                     } else {
-                        $('#flightDetails').html('<div class="card"><p style="text-align: center; color: #dc3545;">Flight not found</p></div>');
+                        $('#flightDetails').html('<div class="card"><p style="text-align: center; color: #a1a1aa;">Flight not found</p></div>');
                     }
                 },
                 error: function() {
-                    $('#flightDetails').html('<div class="card"><p style="text-align: center; color: #dc3545;">Error loading flight details</p></div>');
+                    $('#flightDetails').html('<div class="card"><p style="text-align: center; color: #a1a1aa;">Error loading flight details</p></div>');
                 }
             });
         }
@@ -200,7 +200,7 @@ if ($flight_id <= 0) {
                 html += '<div class="itinerary-item">';
                 html += '  <strong>' + escapeHtml(stop.city) + '</strong>';
                 html +=
-                    '  <div style="color: #666; font-size: 14px;">' +
+                    '  <div style="color: #a1a1aa; font-size: 14px;">' +
                     formatDateTime(stop.arrival_time) +
                     (stop.arrival_time && stop.departure_time ? ' – ' : '') +
                     formatDateTime(stop.departure_time) +

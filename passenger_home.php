@@ -56,7 +56,7 @@ $passenger = $stmt->get_result()->fetch_assoc();
                 <h2>Your Bookings</h2>
             </div>
             <div id="bookingsList">
-                <p style="text-align: center; color: #666;">Loading bookings...</p>
+                <p style="text-align: center; color: #a1a1aa;">Loading bookings...</p>
             </div>
         </div>
     </div>
@@ -87,18 +87,18 @@ $passenger = $stmt->get_result()->fetch_assoc();
                     if (response.success) {
                         displayBookings(response.flights);
                     } else {
-                        $('#bookingsList').html('<p style="text-align: center; color: #dc3545;">Failed to load bookings</p>');
+                        $('#bookingsList').html('<p style="text-align: center; color: #a1a1aa;">Failed to load bookings</p>');
                     }
                 },
                 error: function() {
-                    $('#bookingsList').html('<p style="text-align: center; color: #dc3545;">Error loading bookings</p>');
+                        $('#bookingsList').html('<p style="text-align: center; color: #a1a1aa;">Error loading bookings</p>');
                 }
             });
         }
         
         function displayBookings(bookings) {
             if (bookings.length === 0) {
-                $('#bookingsList').html('<p style="text-align: center; color: #666;">No bookings yet. <a href="search_flight.php">Search for flights</a></p>');
+                $('#bookingsList').html('<p style="text-align: center; color: #a1a1aa;">No bookings yet. <a href="search_flight.php">Search for flights</a></p>');
                 return;
             }
             
@@ -124,7 +124,7 @@ $passenger = $stmt->get_result()->fetch_assoc();
                     html += '    <div style="margin-top: 10px;">';
                     html += '      <button class="btn btn-danger" style="padding: 8px 20px;" onclick="cancelBooking(' + booking.booking_id + ')">Cancel Booking</button>';
                     if (booking.status === 'registered') {
-                        html += '      <span style="color: #666; font-size: 12px; margin-left: 10px;">Refund will be processed</span>';
+                        html += '      <span style="color: #a1a1aa; font-size: 12px; margin-left: 10px;">Refund will be processed</span>';
                     }
                     html += '    </div>';
                 }

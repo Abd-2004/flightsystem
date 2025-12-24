@@ -57,7 +57,7 @@ $company = $stmt->get_result()->fetch_assoc();
                 <h2>Your Flights</h2>
             </div>
             <div id="flightsList">
-                <p style="text-align: center; color: #666;">Loading flights...</p>
+                <p style="text-align: center; color: #a1a1aa;">Loading flights...</p>
             </div>
         </div>
     </div>
@@ -88,18 +88,18 @@ $company = $stmt->get_result()->fetch_assoc();
                     if (response.success) {
                         displayFlights(response.flights);
                     } else {
-                        $('#flightsList').html('<p style="text-align: center; color: #dc3545;">Failed to load flights</p>');
+                        $('#flightsList').html('<p style="text-align: center; color: #a1a1aa;">Failed to load flights</p>');
                     }
                 },
                 error: function() {
-                    $('#flightsList').html('<p style="text-align: center; color: #dc3545;">Error loading flights</p>');
+                        $('#flightsList').html('<p style="text-align: center; color: #a1a1aa;">Error loading flights</p>');
                 }
             });
         }
         
         function displayFlights(flights) {
             if (flights.length === 0) {
-                $('#flightsList').html('<p style="text-align: center; color: #666;">No flights yet. <a href="add_flight.php">Add your first flight</a></p>');
+                $('#flightsList').html('<p style="text-align: center; color: #a1a1aa;">No flights yet. <a href="add_flight.php">Add your first flight</a></p>');
                 return;
             }
             
