@@ -42,8 +42,7 @@ function register() {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         sendJSON(['success' => false, 'message' => 'Invalid email format']);
     }
-    
-    // Check if email already exists
+
     $stmt = $conn->prepare("SELECT id FROM users WHERE email = ?");
     $stmt->bind_param("s", $email);
     $stmt->execute();
@@ -58,8 +57,7 @@ function register() {
     
     if ($stmt->execute()) {
         $user_id = $conn->insert_id;
-        
-        // Create extended profile record
+
         if ($user_type === 'company') {
             $stmt = $conn->prepare("INSERT INTO companies (user_id) VALUES (?)");
             $stmt->bind_param("i", $user_id);
@@ -140,7 +138,7 @@ function completeProfile() {
         $address = sanitize($_POST['address'] ?? '');
         $location = sanitize($_POST['location'] ?? '');
         
-        // Handle logo upload
+
         $logo_img = '';
         if (isset($_FILES['logo_img']) && $_FILES['logo_img']['error'] === 0) {
             $logo_img = uploadFile($_FILES['logo_img'], 'logos');
@@ -149,13 +147,12 @@ function completeProfile() {
         $stmt = $conn->prepare("UPDATE companies SET bio = ?, address = ?, location = ?, logo_img = ? WHERE user_id = ?");
         $stmt->bind_param("ssssi", $bio, $address, $location, $logo_img, $user_id);
     } else {
-        // Handle photo upload
+
         $photo = '';
         if (isset($_FILES['photo']) && $_FILES['photo']['error'] === 0) {
             $photo = uploadFile($_FILES['photo'], 'photos');
         }
-        
-        // Handle passport upload
+
         $passport_img = '';
         if (isset($_FILES['passport_img']) && $_FILES['passport_img']['error'] === 0) {
             $passport_img = uploadFile($_FILES['passport_img'], 'passports');

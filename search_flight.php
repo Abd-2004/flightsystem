@@ -60,9 +60,9 @@ requireUserType('passenger');
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script src="js/utils.js"></script>
     <script>
         $(document).ready(function() {
-            // Load all flights initially
             searchFlights('', '');
             
             $('#logoutBtn').on('click', function(e) {
@@ -80,8 +80,7 @@ requireUserType('passenger');
                 var to = $('#toCity').val();
                 searchFlights(from, to);
             });
-            
-            // Autocomplete for cities
+
             var cities = [];
             $('#fromCity, #toCity').autocomplete({
                 source: cities,
@@ -152,17 +151,7 @@ requireUserType('passenger');
             var date = new Date(dateStr);
             return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
         }
-        
-        function escapeHtml(text) {
-            var map = {
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                '"': '&quot;',
-                "'": '&#039;'
-            };
-            return text.replace(/[&<>"']/g, function(m) { return map[m]; });
-        }
+
     </script>
 </body>
 </html>

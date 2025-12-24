@@ -56,12 +56,6 @@ function createFlight() {
         sendJSON(['success' => false, 'message' => 'All fields are required']);
     }
     
-    // Validate and decode itinerary JSON
-    $itinerary_decoded = json_decode($itinerary, true);
-    if (json_last_error() !== JSON_ERROR_NONE) {
-        sendJSON(['success' => false, 'message' => 'Invalid itinerary format']);
-    }
-    
     $company_id = $_SESSION['user_id'];
     
     $stmt = $conn->prepare("INSERT INTO flights (flight_id, name, company_id, itinerary, fees, max_passengers, start_datetime, end_datetime) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
@@ -115,8 +109,7 @@ function getFlightDetails() {
     if ($flight_id <= 0) {
         sendJSON(['success' => false, 'message' => 'Invalid flight ID']);
     }
-    
-    // Get flight details
+
     $stmt = $conn->prepare("
         SELECT f.*, u.name as company_name, c.logo_img
         FROM flights f
@@ -134,8 +127,7 @@ function getFlightDetails() {
     
     $flight = $result->fetch_assoc();
     $flight['itinerary'] = json_decode($flight['itinerary'], true);
-    
-    // Get registered passengers with full details
+
     $stmt = $conn->prepare("
         SELECT u.id, u.name, u.email, u.tel, b.booking_date, b.status, b.id as booking_id
         FROM bookings b
@@ -145,8 +137,7 @@ function getFlightDetails() {
     $stmt->bind_param("i", $flight_id);
     $stmt->execute();
     $registered = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
-    
-    // Get pending passengers with full details
+
     $stmt = $conn->prepare("
         SELECT u.id, u.name, u.email, u.tel, b.booking_date, b.status, b.id as booking_id
         FROM bookings b
@@ -204,17 +195,14 @@ function searchFlights() {
         $row['itinerary'] = $itinerary;
         $row['available_seats'] = $row['max_passengers'] - $row['booked_count'];
 
-        // Filter by first and last city if search parameters are provided
         if (!empty($from) || !empty($to)) {
             $firstCity = $itinerary[0]['city'] ?? '';
             $lastCity = $itinerary[count($itinerary) - 1]['city'] ?? '';
 
-            // Skip if from is specified and doesn't match first city
             if (!empty($from) && stripos($firstCity, $from) === false) {
                 continue;
             }
 
-            // Skip if to is specified and doesn't match last city
             if (!empty($to) && stripos($lastCity, $to) === false) {
                 continue;
             }
@@ -238,8 +226,7 @@ function bookFlight() {
     }
     
     $passenger_id = $_SESSION['user_id'];
-    
-    // Get flight details including company_id
+
     $stmt = $conn->prepare("SELECT fees, max_passengers, company_id FROM flights WHERE id = ?");
     $stmt->bind_param("i", $flight_id);
     $stmt->execute();
@@ -252,8 +239,7 @@ function bookFlight() {
     $flight = $result->fetch_assoc();
     $fees = $flight['fees'];
     $company_id = $flight['company_id'];
-    
-    // Check if flight is full (including pending passengers)
+
     $stmt = $conn->prepare("SELECT COUNT(*) as count FROM bookings WHERE flight_id = ? AND status IN ('registered', 'pending')");
     $stmt->bind_param("i", $flight_id);
     $stmt->execute();
@@ -262,8 +248,7 @@ function bookFlight() {
     if ($count >= $flight['max_passengers']) {
         sendJSON(['success' => false, 'message' => 'Flight is full']);
     }
-    
-    // Check if already booked
+
     $stmt = $conn->prepare("SELECT id FROM bookings WHERE flight_id = ? AND passenger_id = ?");
     $stmt->bind_param("ii", $flight_id, $passenger_id);
     $stmt->execute();
@@ -275,7 +260,6 @@ function bookFlight() {
     
     try {
         if ($payment_type === 'account') {
-            // Check balance
             $stmt = $conn->prepare("SELECT account_balance FROM users WHERE id = ?");
             $stmt->bind_param("i", $passenger_id);
             $stmt->execute();
@@ -284,13 +268,11 @@ function bookFlight() {
             if ($balance < $fees) {
                 throw new Exception('Insufficient balance');
             }
-            
-            // Deduct from passenger account
+
             $stmt = $conn->prepare("UPDATE users SET account_balance = account_balance - ? WHERE id = ?");
             $stmt->bind_param("di", $fees, $passenger_id);
             $stmt->execute();
-            
-            // Add to company account
+
             $stmt = $conn->prepare("UPDATE users SET account_balance = account_balance + ? WHERE id = ?");
             $stmt->bind_param("di", $fees, $company_id);
             $stmt->execute();
@@ -299,8 +281,7 @@ function bookFlight() {
         } else {
             $status = 'pending';
         }
-        
-        // Create booking
+
         $stmt = $conn->prepare("INSERT INTO bookings (flight_id, passenger_id, status, payment_type, amount_paid) VALUES (?, ?, ?, ?, ?)");
         $stmt->bind_param("iissd", $flight_id, $passenger_id, $status, $payment_type, $fees);
         $stmt->execute();
@@ -319,8 +300,7 @@ function cancelFlight() {
     
     $flight_id = intval($_POST['flight_id'] ?? 0);
     $company_id = $_SESSION['user_id'];
-    
-    // Verify ownership
+
     $stmt = $conn->prepare("SELECT id FROM flights WHERE id = ? AND company_id = ?");
     $stmt->bind_param("ii", $flight_id, $company_id);
     $stmt->execute();
@@ -328,8 +308,7 @@ function cancelFlight() {
     if ($stmt->get_result()->num_rows === 0) {
         sendJSON(['success' => false, 'message' => 'Flight not found or unauthorized']);
     }
-    
-    // Check company balance
+
     $stmt = $conn->prepare("
         SELECT SUM(b.amount_paid) as total_refund
         FROM bookings b
@@ -339,8 +318,7 @@ function cancelFlight() {
     $stmt->execute();
     $result = $stmt->get_result()->fetch_assoc();
     $total_refund = $result['total_refund'] ?? 0;
-    
-    // Check if company has enough balance
+
     $stmt = $conn->prepare("SELECT account_balance FROM users WHERE id = ?");
     $stmt->bind_param("i", $company_id);
     $stmt->execute();
@@ -353,14 +331,12 @@ function cancelFlight() {
     $conn->begin_transaction();
     
     try {
-        // Deduct from company balance
         if ($total_refund > 0) {
             $stmt = $conn->prepare("UPDATE users SET account_balance = account_balance - ? WHERE id = ?");
             $stmt->bind_param("di", $total_refund, $company_id);
             $stmt->execute();
         }
-        
-        // Refund all registered passengers
+
         $stmt = $conn->prepare("
             SELECT b.passenger_id, b.amount_paid 
             FROM bookings b 
@@ -375,13 +351,11 @@ function cancelFlight() {
             $stmt->bind_param("di", $booking['amount_paid'], $booking['passenger_id']);
             $stmt->execute();
         }
-        
-        // Cancel all bookings
+
         $stmt = $conn->prepare("DELETE FROM bookings WHERE flight_id = ?");
         $stmt->bind_param("i", $flight_id);
         $stmt->execute();
-        
-        // Delete flight
+
         $stmt = $conn->prepare("DELETE FROM flights WHERE id = ?");
         $stmt->bind_param("i", $flight_id);
         $stmt->execute();
@@ -438,8 +412,7 @@ function confirmPendingPassenger() {
     if ($booking_id <= 0) {
         sendJSON(['success' => false, 'message' => 'Invalid booking ID']);
     }
-    
-    // Verify the booking belongs to company's flight and is pending
+
     $stmt = $conn->prepare("
         SELECT b.id, b.amount_paid, b.passenger_id, f.company_id
         FROM bookings b
@@ -460,12 +433,10 @@ function confirmPendingPassenger() {
     $conn->begin_transaction();
     
     try {
-        // Update booking status to registered
         $stmt = $conn->prepare("UPDATE bookings SET status = 'registered' WHERE id = ?");
         $stmt->bind_param("i", $booking_id);
         $stmt->execute();
-        
-        // Add cash to company balance
+
         $stmt = $conn->prepare("UPDATE users SET account_balance = account_balance + ? WHERE id = ?");
         $stmt->bind_param("di", $amount, $company_id);
         $stmt->execute();
@@ -488,8 +459,7 @@ function cancelBooking() {
     if ($booking_id <= 0) {
         sendJSON(['success' => false, 'message' => 'Invalid booking ID']);
     }
-    
-    // Get booking details
+
     $stmt = $conn->prepare("
         SELECT b.id, b.status, b.amount_paid, b.payment_type, f.company_id, f.is_completed
         FROM bookings b
@@ -513,12 +483,10 @@ function cancelBooking() {
     $conn->begin_transaction();
     
     try {
-        // If registered and paid via account, refund passenger and deduct from company
         if ($booking['status'] === 'registered' && $booking['payment_type'] === 'account') {
             $amount = $booking['amount_paid'];
             $company_id = $booking['company_id'];
-            
-            // Check company balance
+
             $stmt = $conn->prepare("SELECT account_balance FROM users WHERE id = ?");
             $stmt->bind_param("i", $company_id);
             $stmt->execute();
@@ -527,19 +495,16 @@ function cancelBooking() {
             if ($company_balance < $amount) {
                 throw new Exception('Cannot process refund due to insufficient company balance');
             }
-            
-            // Refund passenger
+
             $stmt = $conn->prepare("UPDATE users SET account_balance = account_balance + ? WHERE id = ?");
             $stmt->bind_param("di", $amount, $passenger_id);
             $stmt->execute();
-            
-            // Deduct from company
+
             $stmt = $conn->prepare("UPDATE users SET account_balance = account_balance - ? WHERE id = ?");
             $stmt->bind_param("di", $amount, $company_id);
             $stmt->execute();
         }
-        
-        // Cancel booking
+
         $stmt = $conn->prepare("DELETE FROM bookings WHERE id = ?");
         $stmt->bind_param("i", $booking_id);
         $stmt->execute();
@@ -564,8 +529,7 @@ function getPassengerProfile() {
     if ($passenger_id <= 0) {
         sendJSON(['success' => false, 'message' => 'Invalid passenger ID']);
     }
-    
-    // Get passenger details
+
     $stmt = $conn->prepare("
         SELECT u.id, u.name, u.email, u.tel, u.account_balance, p.photo, p.passport_img,
                COUNT(DISTINCT b.id) as total_bookings,

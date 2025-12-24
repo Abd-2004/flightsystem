@@ -62,6 +62,7 @@ $passenger = $stmt->get_result()->fetch_assoc();
     </div>
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/utils.js"></script>
     <script>
         $(document).ready(function() {
             loadBookings();
@@ -117,7 +118,7 @@ $passenger = $stmt->get_result()->fetch_assoc();
                 html += '    <p><strong>Flight ID:</strong> ' + escapeHtml(booking.flight_id) + '</p>';
                 html += '    <p><strong>Route:</strong> ' + escapeHtml(itinerary) + '</p>';
                 html += '    <p><strong>Booked:</strong> ' + formatDate(booking.booking_date) + '</p>';
-                
+
                 
                 if (canCancel) {
                     html += '    <div style="margin-top: 10px;">';
@@ -152,7 +153,7 @@ $passenger = $stmt->get_result()->fetch_assoc();
                 success: function(response) {
                     if (response.success) {
                         alert(response.message);
-                        loadBookings(); // Reload bookings
+                        loadBookings();
                     } else {
                         alert(response.message);
                     }
@@ -175,17 +176,6 @@ $passenger = $stmt->get_result()->fetch_assoc();
         function formatDate(dateStr) {
             var date = new Date(dateStr);
             return date.toLocaleDateString() + ' ' + date.toLocaleTimeString();
-        }
-        
-        function escapeHtml(text) {
-            var map = {
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                '"': '&quot;',
-                "'": '&#039;'
-            };
-            return text.replace(/[&<>"']/g, function(m) { return map[m]; });
         }
     </script>
 </body>

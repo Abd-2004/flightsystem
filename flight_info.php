@@ -253,17 +253,6 @@ if ($flight_id <= 0) {
             var alertClass = type === 'error' ? 'alert-error' : 'alert-success';
             $('#messageAlert').html('<div class="alert ' + alertClass + '">' + message + '</div>');
         }
-        
-        function escapeHtml(text) {
-            var map = {
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                '"': '&quot;',
-                "'": '&#039;'
-            };
-            return text.replace(/[&<>"']/g, function(m) { return map[m]; });
-        }
     </script>
 </body>
 </html>

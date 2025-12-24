@@ -5,7 +5,6 @@ requireUserType('company');
 $conn = getDBConnection();
 $user_id = $_SESSION['user_id'];
 
-// Get company info
 $stmt = $conn->prepare("
     SELECT u.*, c.bio, c.address, c.location, c.logo_img
     FROM users u
@@ -64,6 +63,7 @@ $company = $stmt->get_result()->fetch_assoc();
     </div>
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/utils.js"></script>
     <script>
         $(document).ready(function() {
             loadFlights();
@@ -129,17 +129,6 @@ $company = $stmt->get_result()->fetch_assoc();
         
         function viewFlight(id) {
             window.location.href = 'flight_details.php?id=' + id;
-        }
-        
-        function escapeHtml(text) {
-            var map = {
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                '"': '&quot;',
-                "'": '&#039;'
-            };
-            return text.replace(/[&<>"']/g, function(m) { return map[m]; });
         }
     </script>
 </body>

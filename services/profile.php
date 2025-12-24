@@ -28,7 +28,6 @@ function updateProfile() {
     $conn->begin_transaction();
     
     try {
-        // Update users table
         $stmt = $conn->prepare("UPDATE users SET name = ?, tel = ? WHERE id = ?");
         $stmt->bind_param("ssi", $name, $tel, $user_id);
         $stmt->execute();
@@ -37,8 +36,7 @@ function updateProfile() {
             $bio = sanitize($_POST['bio'] ?? '');
             $address = sanitize($_POST['address'] ?? '');
             $location = sanitize($_POST['location'] ?? '');
-            
-            // Handle logo upload
+
             $logo_img = null;
             if (isset($_FILES['logo_img']) && $_FILES['logo_img']['error'] === 0) {
                 $logo_img = uploadFile($_FILES['logo_img'], 'logos');
@@ -53,13 +51,12 @@ function updateProfile() {
             }
             $stmt->execute();
         } else {
-            // Handle photo upload
+
             $photo = null;
             if (isset($_FILES['photo']) && $_FILES['photo']['error'] === 0) {
                 $photo = uploadFile($_FILES['photo'], 'photos');
             }
-            
-            // Handle passport upload
+
             $passport_img = null;
             if (isset($_FILES['passport_img']) && $_FILES['passport_img']['error'] === 0) {
                 $passport_img = uploadFile($_FILES['passport_img'], 'passports');

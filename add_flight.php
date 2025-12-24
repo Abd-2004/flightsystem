@@ -95,7 +95,6 @@ requireUserType('company');
                     return;
                 }
 
-                // Ensure the last city is the final destination (no departure time)
                 var lastCity = itinerary[itinerary.length - 1];
                 if (lastCity.departure_time) {
                     showAlert(
@@ -153,7 +152,6 @@ requireUserType('company');
         
         function addCity() {
 
-            // Do not allow adding cities after a final destination
             if (itinerary.length > 0) {
                 var lastCity = itinerary[itinerary.length - 1];
                 if (!lastCity.departure_time) {
@@ -166,7 +164,6 @@ requireUserType('company');
             var arrivalTime = $('#cityArrivalTime').val();
             var departureTime = $('#cityDepartureTime').val();
 
-            // First city: no arrival time
             if (itinerary.length === 0) {
                 arrivalTime = "";
                 if (!departureTime) {
@@ -180,19 +177,16 @@ requireUserType('company');
                 return;
             }
 
-            // First city: arrival not required
             if (itinerary.length > 0 && !arrivalTime) {
                 alert('Arrival time is required for this city');
                 return;
             }
-            
-            // Check if end time is after start time
+
             if (arrivalTime && departureTime && new Date(departureTime) <= new Date(arrivalTime)) {
                 alert('Departure must be after arrival');
                 return;
             }
-            
-            // Check chronological order with previous city
+
             if (itinerary.length > 0) {
                 var lastCity = itinerary[itinerary.length - 1];
                 if (lastCity.departure_time && arrivalTime) {
@@ -257,17 +251,6 @@ requireUserType('company');
                     $('#alertBox').html('');
                 }
             }, 8000);
-        }
-        
-        function escapeHtml(text) {
-            var map = {
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                '"': '&quot;',
-                "'": '&#039;'
-            };
-            return text.replace(/[&<>"']/g, function(m) { return map[m]; });
         }
     </script>
 </body>

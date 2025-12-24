@@ -127,8 +127,7 @@ if ($flight_id <= 0) {
             });
             html += '</div>';
             html += '</div>';
-            
-            // Registered Passengers
+
             html += '<div class="card">';
             html += '<div class="card-header">';
             html += '  <h3>Registered Passengers (' + registered.length + ')</h3>';
@@ -152,8 +151,7 @@ if ($flight_id <= 0) {
                 html += '<p style="text-align: center; color: #666; padding: 20px;">No registered passengers yet</p>';
             }
             html += '</div>';
-            
-            // Pending Passengers
+
             html += '<div class="card">';
             html += '<div class="card-header">';
             html += '  <h3>Pending Passengers (Cash Payment) (' + pending.length + ')</h3>';
@@ -177,8 +175,7 @@ if ($flight_id <= 0) {
                 html += '<p style="text-align: center; color: #666; padding: 20px;">No pending passengers</p>';
             }
             html += '</div>';
-            
-            // Cancel Flight Button
+
             if (!flight.is_completed) {
                 html += '<div class="card">';
                 html += '  <button onclick="cancelFlight(' + flight.id + ')" class="btn btn-danger btn-block">Cancel Flight & Refund All Passengers</button>';
@@ -205,7 +202,7 @@ if ($flight_id <= 0) {
                 success: function(response) {
                     if (response.success) {
                         alert(response.message);
-                        loadFlightDetails(); // Reload to show updated status
+                        loadFlightDetails();
                     } else {
                         alert(response.message);
                     }
@@ -314,17 +311,6 @@ if ($flight_id <= 0) {
                     alert('Failed to cancel flight');
                 }
             });
-        }
-        
-        function escapeHtml(text) {
-            var map = {
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                '"': '&quot;',
-                "'": '&#039;'
-            };
-            return text.replace(/[&<>"']/g, function(m) { return map[m]; });
         }
     </script>
 </body>

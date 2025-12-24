@@ -111,8 +111,7 @@ function getMessages() {
     $result = $stmt->get_result();
     
     $messages = $result->fetch_all(MYSQLI_ASSOC);
-    
-    // Mark messages as read
+
     $stmt = $conn->prepare("UPDATE messages SET is_read = TRUE WHERE receiver_id = ? AND sender_id = ?");
     $stmt->bind_param("ii", $user_id, $other_user_id);
     $stmt->execute();

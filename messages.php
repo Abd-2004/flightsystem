@@ -117,6 +117,7 @@ requireLogin();
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script src="js/utils.js"></script>
     <script>
         var currentConversation = null;
         var refreshInterval = null;
@@ -194,8 +195,7 @@ requireLogin();
             $('#chatInput').show();
             
             loadMessages(userId);
-            
-            // Auto-refresh messages
+
             if (refreshInterval) {
                 clearInterval(refreshInterval);
             }
@@ -252,18 +252,7 @@ requireLogin();
             var date = new Date(dateStr);
             return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
         }
-        
-        function escapeHtml(text) {
-            if (!text) return '';
-            var map = {
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                '"': '&quot;',
-                "'": '&#039;'
-            };
-            return String(text).replace(/[&<>"']/g, function(m) { return map[m]; });
-        }
+
     </script>
 </body>
 </html>
