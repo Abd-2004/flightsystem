@@ -50,7 +50,7 @@ $company = $stmt->get_result()->fetch_assoc();
             
             <div style="text-align: center; padding: 20px;">
                 <?php if ($company['logo_img']): ?>
-                    <img src="<?php echo htmlspecialchars($company['logo_img']); ?>" class="logo-img" alt="Company Logo">
+                    <img src="<?php echo htmlspecialchars($company['logo_img'] ?? ''); ?>" class="logo-img" alt="Company Logo">
                 <?php else: ?>
                     <div style="width: 100px; height: 100px; margin: 10px auto; background: #f0f0f0; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
                         <span style="font-size: 40px;">🏢</span>
@@ -61,15 +61,15 @@ $company = $stmt->get_result()->fetch_assoc();
             <div class="info-grid">
                 <div class="info-item">
                     <div class="info-label">Company Name</div>
-                    <div class="info-value"><?php echo htmlspecialchars($company['name']); ?></div>
+                    <div class="info-value"><?php echo htmlspecialchars($company['name'] ?? ''); ?></div>
                 </div>
                 <div class="info-item">
                     <div class="info-label">Email</div>
-                    <div class="info-value"><?php echo htmlspecialchars($company['email']); ?></div>
+                    <div class="info-value"><?php echo htmlspecialchars($company['email'] ?? ''); ?></div>
                 </div>
                 <div class="info-item">
                     <div class="info-label">Phone</div>
-                    <div class="info-value"><?php echo htmlspecialchars($company['tel']); ?></div>
+                    <div class="info-value"><?php echo htmlspecialchars($company['tel'] ?? ''); ?></div>
                 </div>
                 <div class="info-item">
                     <div class="info-label">Total Flights</div>
@@ -84,21 +84,21 @@ $company = $stmt->get_result()->fetch_assoc();
             <?php if ($company['bio']): ?>
                 <div style="margin: 20px 0;">
                     <h3 style="color: #667eea;">About</h3>
-                    <p><?php echo nl2br(htmlspecialchars($company['bio'])); ?></p>
+                    <p><?php echo nl2br(htmlspecialchars($company['bio'] ?? '')); ?></p>
                 </div>
             <?php endif; ?>
             
             <?php if ($company['address']): ?>
                 <div style="margin: 20px 0;">
                     <h3 style="color: #667eea;">Address</h3>
-                    <p><?php echo nl2br(htmlspecialchars($company['address'])); ?></p>
+                    <p><?php echo nl2br(htmlspecialchars($company['address'] ?? '')); ?></p>
                 </div>
             <?php endif; ?>
             
             <?php if ($company['location']): ?>
                 <div style="margin: 20px 0;">
                     <h3 style="color: #667eea;">Location</h3>
-                    <p><?php echo htmlspecialchars($company['location']); ?></p>
+                    <p><?php echo htmlspecialchars($company['location'] ?? ''); ?></p>
                 </div>
             <?php endif; ?>
             
@@ -113,23 +113,23 @@ $company = $stmt->get_result()->fetch_assoc();
             <form id="updateProfileForm" enctype="multipart/form-data">
                 <div class="form-group">
                     <label>Company Name</label>
-                    <input type="text" name="name" value="<?php echo htmlspecialchars($company['name']); ?>" required>
+                    <input type="text" name="name" value="<?php echo htmlspecialchars($company['name'] ?? ''); ?>" required>
                 </div>
                 <div class="form-group">
                     <label>Phone</label>
-                    <input type="tel" name="tel" value="<?php echo htmlspecialchars($company['tel']); ?>" required>
+                    <input type="tel" name="tel" value="<?php echo htmlspecialchars($company['tel'] ?? ''); ?>" required>
                 </div>
                 <div class="form-group">
                     <label>Bio</label>
-                    <textarea name="bio"><?php echo htmlspecialchars($company['bio']); ?></textarea>
+                    <textarea name="bio"><?php echo htmlspecialchars($company['bio'] ?? ''); ?></textarea>
                 </div>
                 <div class="form-group">
                     <label>Address</label>
-                    <textarea name="address"><?php echo htmlspecialchars($company['address']); ?></textarea>
+                    <textarea name="address"><?php echo htmlspecialchars($company['address'] ?? ''); ?></textarea>
                 </div>
                 <div class="form-group">
                     <label>Location</label>
-                    <input type="text" name="location" value="<?php echo htmlspecialchars($company['location']); ?>">
+                    <input type="text" name="location" value="<?php echo htmlspecialchars($company['location'] ?? ''); ?>">
                 </div>
                 <div class="form-group">
                     <label>Update Logo</label>
