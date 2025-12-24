@@ -10,6 +10,8 @@ requireLogin();
     <title>Messages - Flight Booking</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="js/theme.js" defer></script>
     <style>
         .messages-container {
             display: grid;
@@ -18,34 +20,36 @@ requireLogin();
             height: calc(100vh - 150px);
         }
         .conversations-list {
-            background: white;
-            border-radius: 10px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
             padding: 20px;
             overflow-y: auto;
         }
         .conversation-item {
             padding: 15px;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid var(--border-color);
             cursor: pointer;
-            transition: background 0.3s;
+            transition: background 0.2s ease;
         }
         .conversation-item:hover {
-            background: #f8f9fa;
+            background: var(--bg-primary);
         }
         .conversation-item.active {
-            background: #e9ecef;
-            border-left: 3px solid #667eea;
+            background: var(--bg-primary);
+            border-left: 2px solid var(--text-primary);
         }
         .chat-window {
-            background: white;
-            border-radius: 10px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
             display: flex;
             flex-direction: column;
             height: 100%;
         }
         .chat-header {
             padding: 20px;
-            border-bottom: 2px solid #667eea;
+            border-bottom: 1px solid var(--border-color);
         }
         .chat-messages {
             flex: 1;
@@ -54,7 +58,7 @@ requireLogin();
         }
         .chat-input {
             padding: 20px;
-            border-top: 1px solid #eee;
+            border-top: 1px solid var(--border-color);
         }
         .chat-input form {
             display: flex;
@@ -82,6 +86,17 @@ requireLogin();
                         <li><a href="passenger_profile.php">Profile</a></li>
                     <?php endif; ?>
                     <li><a href="messages.php">Messages</a></li>
+                    <li>
+                        <div class="theme-toggle">
+                            <i class="fas fa-sun"></i>
+                            <span>Theme</span>
+                            <div class="theme-toggle-menu">
+                                <div class="theme-option" data-theme="system"><i class="fas fa-desktop"></i> System</div>
+                                <div class="theme-option" data-theme="dark"><i class="fas fa-moon"></i> Dark</div>
+                                <div class="theme-option" data-theme="light"><i class="fas fa-sun"></i> Light</div>
+                            </div>
+                        </div>
+                    </li>
                     <li><a href="#" id="logoutBtn">Logout</a></li>
                 </ul>
             </nav>
@@ -93,7 +108,7 @@ requireLogin();
             <div class="conversations-list">
                 <h3>Conversations</h3>
                 <div id="conversationsList">
-                    <p style="text-align: center; color: #666;">Loading...</p>
+                    <p style="text-align: center; color: #a1a1aa;">Loading...</p>
                 </div>
             </div>
             
@@ -102,7 +117,7 @@ requireLogin();
                     <h3 id="chatTitle">Select a conversation</h3>
                 </div>
                 <div class="chat-messages" id="chatMessages">
-                    <p style="text-align: center; color: #666;">Select a conversation to start messaging</p>
+                    <p style="text-align: center; color: #a1a1aa;">Select a conversation to start messaging</p>
                 </div>
                 <div class="chat-input" id="chatInput" style="display: none;">
                     <form id="sendMessageForm">
@@ -167,7 +182,7 @@ requireLogin();
         
         function displayConversations(conversations) {
             if (conversations.length === 0) {
-                $('#conversationsList').html('<p style="text-align: center; color: #666;">No conversations yet</p>');
+                $('#conversationsList').html('<p style="text-align: center; color: #a1a1aa;">No conversations yet</p>');
                 return;
             }
             
@@ -176,7 +191,7 @@ requireLogin();
                 var unreadBadge = conv.unread_count > 0 ? '<span class="badge badge-danger">' + conv.unread_count + '</span>' : '';
                 html += '<div class="conversation-item" onclick="selectConversation(' + conv.other_user_id + ', \'' + escapeHtml(conv.other_user_name) + '\')">';
                 html += '  <strong>' + escapeHtml(conv.other_user_name) + '</strong> ' + unreadBadge;
-                html += '  <div style="font-size: 12px; color: #666;">' + formatDateTime(conv.last_message_time) + '</div>';
+                html += '  <div style="font-size: 12px; color: #a1a1aa;">' + formatDateTime(conv.last_message_time) + '</div>';
                 html += '</div>';
             });
             
@@ -223,7 +238,7 @@ requireLogin();
         
         function displayMessages(messages) {
             if (messages.length === 0) {
-                $('#chatMessages').html('<p style="text-align: center; color: #666;">No messages yet. Start the conversation!</p>');
+                $('#chatMessages').html('<p style="text-align: center; color: #a1a1aa;">No messages yet. Start the conversation!</p>');
                 return;
             }
             
@@ -239,7 +254,7 @@ requireLogin();
                 html += '  </div>';
                 html += '  <div class="message-body">' + escapeHtml(msg.message) + '</div>';
                 if (msg.flight_code) {
-                    html += '  <div style="font-size: 12px; color: #667eea; margin-top: 5px;">Flight: ' + escapeHtml(msg.flight_code) + '</div>';
+                    html += '  <div style="font-size: 12px; color: #a1a1aa; margin-top: 5px;">Flight: ' + escapeHtml(msg.flight_code) + '</div>';
                 }
                 html += '</div>';
             });

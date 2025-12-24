@@ -15,6 +15,8 @@ if ($flight_id <= 0) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flight Details - Flight Booking</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="js/theme.js" defer></script>
 </head>
 <body>
     <header>
@@ -26,6 +28,17 @@ if ($flight_id <= 0) {
                     <li><a href="search_flight.php">Search Flights</a></li>
                     <li><a href="passenger_profile.php">Profile</a></li>
                     <li><a href="messages.php">Messages</a></li>
+                    <li>
+                        <div class="theme-toggle">
+                            <i class="fas fa-sun"></i>
+                            <span>Theme</span>
+                            <div class="theme-toggle-menu">
+                                <div class="theme-option" data-theme="system"><i class="fas fa-desktop"></i> System</div>
+                                <div class="theme-option" data-theme="dark"><i class="fas fa-moon"></i> Dark</div>
+                                <div class="theme-option" data-theme="light"><i class="fas fa-sun"></i> Light</div>
+                            </div>
+                        </div>
+                    </li>
                     <li><a href="#" id="logoutBtn">Logout</a></li>
                 </ul>
             </nav>
@@ -158,11 +171,11 @@ if ($flight_id <= 0) {
                         currentFlight = response.flight;
                         displayFlightDetails(response.flight);
                     } else {
-                        $('#flightDetails').html('<div class="card"><p style="text-align: center; color: #dc3545;">Flight not found</p></div>');
+                        $('#flightDetails').html('<div class="card"><p style="text-align: center; color: #a1a1aa;">Flight not found</p></div>');
                     }
                 },
                 error: function() {
-                    $('#flightDetails').html('<div class="card"><p style="text-align: center; color: #dc3545;">Error loading flight details</p></div>');
+                    $('#flightDetails').html('<div class="card"><p style="text-align: center; color: #a1a1aa;">Error loading flight details</p></div>');
                 }
             });
         }
@@ -200,7 +213,7 @@ if ($flight_id <= 0) {
                 html += '<div class="itinerary-item">';
                 html += '  <strong>' + escapeHtml(stop.city) + '</strong>';
                 html +=
-                    '  <div style="color: #666; font-size: 14px;">' +
+                    '  <div style="color: #a1a1aa; font-size: 14px;">' +
                     formatDateTime(stop.arrival_time) +
                     (stop.arrival_time && stop.departure_time ? ' – ' : '') +
                     formatDateTime(stop.departure_time) +

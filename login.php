@@ -13,8 +13,21 @@ if (isLoggedIn()) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Flight Booking</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="js/theme.js" defer></script>
 </head>
 <body>
+    <div style="position: fixed; top: 20px; right: 20px; z-index: 1000;">
+        <div class="theme-toggle">
+            <i class="fas fa-sun"></i>
+            <span>Theme</span>
+            <div class="theme-toggle-menu">
+                <div class="theme-option" data-theme="system"><i class="fas fa-desktop"></i> System</div>
+                <div class="theme-option" data-theme="dark"><i class="fas fa-moon"></i> Dark</div>
+                <div class="theme-option" data-theme="light"><i class="fas fa-sun"></i> Light</div>
+            </div>
+        </div>
+    </div>
     <div class="container">
         <div class="card" style="max-width: 450px; margin: 100px auto;">
             <div class="card-header">
